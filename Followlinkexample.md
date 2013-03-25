@@ -3,10 +3,11 @@
     {
       public string Name { get; set; }
       public DateTime DateOfBirth { get; set; }
+      public AtomLink Parent { get; set; }
     }
 
 
-    public static class Cats
+    public static class Cats2
     {
       // URL template (relative to service root)
       const string CatUrlTemplate = "/cat/{name}";
@@ -25,6 +26,12 @@
         {
           Cat c = resp.Body;
           Console.WriteLine("Cat with name={0} was born on={1:d}.", c.Name, c.DateOfBirth);
+
+          using (var parentResp = c.Parent.Follow(Session).AcceptXml().Get<Cat>())
+          {
+            Cat parent = parentResp.Body;
+            Console.WriteLine("Cat with name={0} has parent.name={1}", c.Name, parent.Name);
+          }
         }
       }
     }
