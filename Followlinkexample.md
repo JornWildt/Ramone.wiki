@@ -1,3 +1,8 @@
+    using System;
+    using Ramone;
+    using Ramone.MediaTypes.Atom;
+    using Ramone.HyperMedia;
+
     // Define resource type
     public class Cat
     {
@@ -7,7 +12,7 @@
     }
 
 
-    public static class Cats2
+    public static class Cats
     {
       // URL template (relative to service root)
       const string CatUrlTemplate = "/cat/{name}";
