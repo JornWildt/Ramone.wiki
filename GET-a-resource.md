@@ -9,7 +9,7 @@
     }
 
 
-    public static class Cats1
+    public static class Cats
     {
       // URL template (relative to service root)
       const string CatUrlTemplate = "/cat/{name}";
